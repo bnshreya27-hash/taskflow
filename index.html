@@ -4,89 +4,124 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TaskFlow - To Do List</title>
+    <title>TaskFlow | My Planner</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div class="container">
+    <div class="app">
 
-        <!-- Sidebar -->
         <aside class="sidebar">
-            <h2 class="logo">TaskFlow.</h2>
-            <p class="menu-title">MENU</p>
+            <h2 class="logo">TaskFlow<span>.</span></h2>
+            <p class="sidebar-subtitle">YOUR PERSONAL PLANNER</p>
 
-            <button class="filter active" data-filter="all">
-                📋 All Tasks
-            </button>
+            <h3 class="menu-title">MENU</h3>
 
-            <button class="filter" data-filter="pending">
-                🕒 Pending
-            </button>
+            <button class="filter active" data-filter="all">📋 All Tasks</button>
+            <button class="filter" data-filter="pending">⏳ Pending</button>
+            <button class="filter" data-filter="completed">✅ Completed</button>
 
-            <button class="filter" data-filter="completed">
-                ✅ Completed
-            </button>
+            <h3 class="menu-title">PRIORITY</h3>
 
-            <div class="sidebar-note">
-                <h3>Stay Productive!</h3>
-                <p>Small steps every day lead to big results.</p>
-            </div>
+            <button class="filter" data-filter="high">🔴 High Priority</button>
+            <button class="filter" data-filter="medium">🟡 Medium Priority</button>
+            <button class="filter" data-filter="low">🟢 Low Priority</button>
         </aside>
 
-        <!-- Main Content -->
         <main class="main-content">
 
-            <header>
+            <header class="topbar">
                 <div>
-                    <p class="greeting">YOUR PRODUCTIVITY SPACE</p>
-                    <h1>My Tasks</h1>
-                    <p id="todayDate"></p>
+                    <p class="welcome">WELCOME BACK 👋</p>
+                    <h1>My Dashboard</h1>
+                    <p class="date" id="todayDate"></p>
                 </div>
-                <div class="profile">S</div>
             </header>
 
-            <!-- Statistics -->
             <section class="stats">
+
                 <div class="stat-card">
                     <p>Total Tasks</p>
                     <h2 id="totalTasks">0</h2>
                 </div>
 
                 <div class="stat-card">
-                    <p>Pending</p>
+                    <p>Pending Tasks</p>
                     <h2 id="pendingTasks">0</h2>
                 </div>
 
                 <div class="stat-card">
-                    <p>Completed</p>
+                    <p>Completed Tasks</p>
                     <h2 id="completedTasks">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>High Priority</p>
+                    <h2 id="highPriorityTasks">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Overdue Tasks</p>
+                    <h2 id="overdueTasks">0</h2>
+                </div>
+
+            </section>
+
+            <section class="progress-card">
+                <div class="progress-heading">
+                    <h3>Overall Progress</h3>
+                    <span id="completionPercent">0%</span>
+                </div>
+
+                <div class="progress-track">
+                    <div id="progressFill" class="progress-fill"></div>
                 </div>
             </section>
 
-            <!-- Add Task -->
             <section class="task-section">
-                <h2>Today's To-Do List</h2>
 
-                <div class="input-area">
+                <div class="section-heading">
+                    <div>
+                        <h2>My Tasks</h2>
+                        <p>Organise your day, one task at a time.</p>
+                    </div>
+                </div>
+
+                <div class="task-form">
+
                     <input
                         type="text"
                         id="taskInput"
-                        placeholder="What do you need to do?"
+                        placeholder="Enter your task..."
                     >
+
+                    <select id="taskPriority">
+                        <option value="High">High Priority</option>
+                        <option value="Medium" selected>Medium Priority</option>
+                        <option value="Low">Low Priority</option>
+                    </select>
+
+                    <input
+                        type="date"
+                        id="taskDeadlineDate"
+                        title="Deadline date"
+                    >
+
+                    <input
+                        type="time"
+                        id="taskDeadlineTime"
+                        title="Deadline time"
+                    >
+
                     <button id="addButton">+ Add Task</button>
+
                 </div>
 
-                <p id="message" class="message"></p>
+                <p id="message"></p>
 
-                <!-- Task List -->
-                <div id="taskList"></div>
+                <div id="taskList" class="task-list"></div>
 
             </section>
-
-            <footer>
-                Made with ❤️ using HTML, CSS & JavaScript
-            </footer>
 
         </main>
     </div>
