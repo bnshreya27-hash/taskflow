@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - To Do List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h2 class="logo">TaskFlow.</h2>
+            <p class="menu-title">MENU</p>
+
+            <button class="filter active" data-filter="all">
+                📋 All Tasks
+            </button>
+
+            <button class="filter" data-filter="pending">
+                🕒 Pending
+            </button>
+
+            <button class="filter" data-filter="completed">
+                ✅ Completed
+            </button>
+
+            <div class="sidebar-note">
+                <h3>Stay Productive!</h3>
+                <p>Small steps every day lead to big results.</p>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header>
+                <div>
+                    <p class="greeting">YOUR PRODUCTIVITY SPACE</p>
+                    <h1>My Tasks</h1>
+                    <p id="todayDate"></p>
+                </div>
+                <div class="profile">S</div>
+            </header>
+
+            <!-- Statistics -->
+            <section class="stats">
+                <div class="stat-card">
+                    <p>Total Tasks</p>
+                    <h2 id="totalTasks">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Pending</p>
+                    <h2 id="pendingTasks">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Completed</p>
+                    <h2 id="completedTasks">0</h2>
+                </div>
+            </section>
+
+            <!-- Add Task -->
+            <section class="task-section">
+                <h2>Today's To-Do List</h2>
+
+                <div class="input-area">
+                    <input
+                        type="text"
+                        id="taskInput"
+                        placeholder="What do you need to do?"
+                    >
+                    <button id="addButton">+ Add Task</button>
+                </div>
+
+                <p id="message" class="message"></p>
+
+                <!-- Task List -->
+                <div id="taskList"></div>
+
+            </section>
+
+            <footer>
+                Made with ❤️ using HTML, CSS & JavaScript
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
